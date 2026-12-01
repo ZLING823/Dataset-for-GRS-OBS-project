@@ -1,0 +1,1 @@
+{"bundle":"t001_maps_format_library","source_file":"MAPS Format library.sas","source_blob_sha":"ae7c92329cf1d421ea672ab0a0454dfdf26b9e2f","source_commit":"52d985d4d95f2747d5305159807059fd73ea133b","notes":"The MAPS PROC FORMAT library byte-identical, followed by a small caller applying sexf., statusf., studyf., agecatf., racef. to six mock rows with PROC PRINT and PROC FREQ."}

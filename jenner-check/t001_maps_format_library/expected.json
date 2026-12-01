@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T18:59:00Z",
+  "_captured_run_id": "r_79fecc1e2e4944b087cc5e60520d6522",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "FORMAT statusf defined (6 ranges).",
+    "FORMAT studyf defined (3 ranges).",
+    "The data set WORK.MOCK has 6 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
