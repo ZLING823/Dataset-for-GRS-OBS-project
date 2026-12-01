@@ -1,0 +1,35 @@
+                                                   The Jenner System               18:58 Tuesday, December 1, 2026     1
+
+                 Obs       sex      smoke                   status    study       agecat           race
+
+                  1       Male    Current                     Case     MAPI     <=35 yrs          White
+                  2     Female     Former      Colonoscopy Control    MAPII    46-50 yrs    Black/Other
+                  3       Male      Never        Community Control     CPRU      >70 yrs          White
+                  4     Female      Never    Sigmoidoscopy Control     MAPI    56-60 yrs    Black/Other
+                  5       Male     Former             hyperplastic    MAPII    41-45 yrs          White
+                  6     Female    Current                    other     CPRU    66-70 yrs    Black/Other
+
+                                                   The Jenner System               18:58 Tuesday, December 1, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                Table of status by study
+
+                                status                study
+
+                                Frequency            |MAPI    |MAPII   |CPRU    |  Total
+                                ---------------------+--------+--------+--------+
+                                Case                 |      1 |      0 |      0 |      1
+                                ---------------------+--------+--------+--------+
+                                Colonoscopy Control  |      0 |      1 |      0 |      1
+                                ---------------------+--------+--------+--------+
+                                Community Control    |      0 |      0 |      1 |      1
+                                ---------------------+--------+--------+--------+
+                                Sigmoidoscopy Control|      1 |      0 |      0 |      1
+                                ---------------------+--------+--------+--------+
+                                hyperplastic         |      0 |      1 |      0 |      1
+                                ---------------------+--------+--------+--------+
+                                other                |      0 |      0 |      1 |      1
+                                ---------------------+--------+--------+--------+
+                                Total                       2        2        2        6
+

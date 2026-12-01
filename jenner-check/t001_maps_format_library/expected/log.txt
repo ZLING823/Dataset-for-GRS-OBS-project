@@ -1,0 +1,146 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5
+6          proc format;
+7          value nsaid
+8          	0='No' 1='Yes';
+9          value smoke
+10         	1='Current' 2='Former' 3='Never';
+11         value highlof
+12         	0='low Krista'
+13         	1='high Krista';
+14         value yesnof
+15            0 = 'No'
+16            1 = 'Yes';
+17         value FHCCf
+18         	2="No"
+19         	1="Yes"
+20         	3="Don't know";
+21         value agegrpf
+22         	0="young <=55"
+23         	1="old >=56";
+24         value sexf
+25         	1="Male"
+26         	2="Female";
+27         value agegrp1f
+28         	0="young Krista"
+29         	1="old Krista";
+30         value eduf
+31         	0="Didn't Graduate HS"
+32         	1="HS degree"
+33         	2="College Degree or greater";
+34         value racef
+35         	1="Black/Other"
+36         	0="White";
+37         value smokef
+38         	0="NEVER"
+39         	1="FORMER"
+40         	2="CURRENT";
+41         value smokdur1f
+42         	0="non Krista"
+43         	1="current kRista"
+44         	2="former Krista";
+45         value smokeformat
+46         	1="current"
+47         	2="former"
+48         	3="never";
+49         value Drinkdosef
+50         	0="low krista"
+51         	1="medium krista"
+52         	2="high krista";
+53         value Educationf
+54         	1="8th Grade or Less"
+55         	2="Trade/technical School or Business School-no HS"
+56         	3="Some high school"
+57         	4="High School Graduate"
+58         	5="Trade/technical School or business School after HS"
+59         	6="Some college, including 2yr degrees"
+60         	7="Received Bachelor Degree"
+61         	8="Graduate or professional education beyond bachelor's degree-no advanced degree"
+62         	9="Graduate or professional degree";
+63         value agecatf
+64         	0="<=35 yrs"
+65         	1="36-40 yrs"
+66         	2="41-45 yrs"
+67         	3="46-50 yrs"
+68         	4="51-55 yrs"
+69         	5="56-60 yrs"
+70         	6="61-65 yrs"
+71         	7="66-70 yrs"
+72         	8=">70 yrs";
+73         value statusf
+74          	1="Case" 3="Community Control"
+75         	2="Colonoscopy Control" 4="Sigmoidoscopy Control"
+76         5="hyperplastic" 6="other";
+77         value studyf
+78         	1="MAPI"
+79         	2="MAPII"
+80         	3="CPRU";
+81         proc format;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT nsaid defined (2 ranges).
+NOTE: FORMAT smoke defined (3 ranges).
+NOTE: FORMAT highlof defined (2 ranges).
+NOTE: FORMAT yesnof defined (2 ranges).
+NOTE: FORMAT FHCCf defined (3 ranges).
+NOTE: FORMAT agegrpf defined (2 ranges).
+NOTE: FORMAT sexf defined (2 ranges).
+NOTE: FORMAT agegrp1f defined (2 ranges).
+NOTE: FORMAT eduf defined (3 ranges).
+NOTE: FORMAT racef defined (2 ranges).
+NOTE: FORMAT smokef defined (3 ranges).
+NOTE: FORMAT smokdur1f defined (3 ranges).
+NOTE: FORMAT smokeformat defined (3 ranges).
+NOTE: FORMAT Drinkdosef defined (3 ranges).
+NOTE: FORMAT Educationf defined (9 ranges).
+NOTE: FORMAT agecatf defined (9 ranges).
+NOTE: FORMAT statusf defined (6 ranges).
+NOTE: FORMAT studyf defined (3 ranges).
+82         value famcrc
+83         	1=" ";
+84         value HRT
+85         	1=" ";
+86
+87         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT famcrc defined (1 ranges).
+NOTE: FORMAT HRT defined (1 ranges).
+88
+89
+90         /* caller: apply the formats above to a few mock rows */
+91         data work.mock;
+92           input sex smoke status study agecat race;
+93           format sex sexf. smoke smoke. status statusf. study studyf. agecat agecatf. race racef.;
+94           datalines;
+101        ;
+102        run;
+NOTE: DATA WORK.MOCK
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.MOCK has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104        proc print data=work.mock;
+105        run;
+NOTE: PROC PRINT data=WORK.MOCK
+
+NOTE: PROC PRINT completed: 6 observations printed, 6 variables
+
+NOTE: There were 6 observations read from the data set WORK.MOCK.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+106
+107        proc freq data=work.mock;
+108          tables status*study / nopercent norow nocol;
+109        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
